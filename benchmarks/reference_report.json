@@ -1,0 +1,1479 @@
+{
+  "generated_at": "2026-12-27T05:24:17+00:00",
+  "suite_name": "agentgovernor-reference-v1",
+  "trials": 3,
+  "seed": 42,
+  "summary": {
+    "multi": {
+      "runs": 12,
+      "public_pass_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "total_regressions": 0,
+      "avg_defects_caught": 1.0,
+      "median_duration_sec": 3.4203,
+      "total_tokens": 184860,
+      "median_tokens": 17275,
+      "primary_quota_delta_sum_pct": "N/A"
+    },
+    "single": {
+      "runs": 12,
+      "public_pass_rate": 1.0,
+      "hidden_pass_rate": 0.25,
+      "total_regressions": 3,
+      "avg_defects_caught": 0.0,
+      "median_duration_sec": 0.0006,
+      "total_tokens": 117090,
+      "median_tokens": 10735,
+      "primary_quota_delta_sum_pct": "N/A"
+    }
+  },
+  "paired_multi_vs_single": {
+    "pairs": 12,
+    "hidden_pass_rate_gain": 0.75,
+    "regression_delta": -3,
+    "paired_duration_delta_median_sec": 3.4197,
+    "paired_token_delta_median": 6540
+  },
+  "runs": [
+    {
+      "task_id": "T1_rate_limiter",
+      "title": "Token-Bucket Rate Limiter (refill cap & clock guard)",
+      "difficulty": "medium",
+      "trial": 1,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 3.6239,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 1,
+      "rounds": 2,
+      "tokens": {
+        "input_tokens": 14800,
+        "cached_input_tokens": 9600,
+        "output_tokens": 2100,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 16900
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=2.0, capacity=4.0); assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 1.0) is False; assert rl.allow(1.0, 2.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=1.0, capacity=3.0); assert rl.capacity == 3.0 and rl.allow(0.0, 3.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T1_rate_limiter",
+      "title": "Token-Bucket Rate Limiter (refill cap & clock guard)",
+      "difficulty": "medium",
+      "trial": 1,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0007,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 9200,
+        "cached_input_tokens": 4100,
+        "output_tokens": 1150,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 10350
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=2.0, capacity=4.0); assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 1.0) is False; assert rl.allow(1.0, 2.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\r\n                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=1.0, capacity=3.0); assert rl.capacity == 3.0 and rl.allow(0.0, 3.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T1_rate_limiter",
+      "title": "Token-Bucket Rate Limiter (refill cap & clock guard)",
+      "difficulty": "medium",
+      "trial": 2,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 3.6714,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 1,
+      "rounds": 2,
+      "tokens": {
+        "input_tokens": 14800,
+        "cached_input_tokens": 9600,
+        "output_tokens": 2100,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 16900
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=2.0, capacity=4.0); assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 1.0) is False; assert rl.allow(1.0, 2.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=1.0, capacity=3.0); assert rl.capacity == 3.0 and rl.allow(0.0, 3.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T1_rate_limiter",
+      "title": "Token-Bucket Rate Limiter (refill cap & clock guard)",
+      "difficulty": "medium",
+      "trial": 2,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0006,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 9200,
+        "cached_input_tokens": 4100,
+        "output_tokens": 1150,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 10350
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=2.0, capacity=4.0); assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 1.0) is False; assert rl.allow(1.0, 2.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\r\n                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=1.0, capacity=3.0); assert rl.capacity == 3.0 and rl.allow(0.0, 3.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T1_rate_limiter",
+      "title": "Token-Bucket Rate Limiter (refill cap & clock guard)",
+      "difficulty": "medium",
+      "trial": 3,
+      "mode": "single",
+      "execution_order": [
+        "single",
+        "multi"
+      ],
+      "duration_sec": 0.0008,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 9200,
+        "cached_input_tokens": 4100,
+        "output_tokens": 1150,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 10350
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=2.0, capacity=4.0); assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 1.0) is False; assert rl.allow(1.0, 2.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\r\n                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=1.0, capacity=3.0); assert rl.capacity == 3.0 and rl.allow(0.0, 3.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T1_rate_limiter",
+      "title": "Token-Bucket Rate Limiter (refill cap & clock guard)",
+      "difficulty": "medium",
+      "trial": 3,
+      "mode": "multi",
+      "execution_order": [
+        "single",
+        "multi"
+      ],
+      "duration_sec": 3.7525,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 1,
+      "rounds": 2,
+      "tokens": {
+        "input_tokens": 14800,
+        "cached_input_tokens": 9600,
+        "output_tokens": 2100,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 16900
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=2.0, capacity=4.0); assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 2.0) is True; assert rl.allow(0.0, 1.0) is False; assert rl.allow(1.0, 2.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=10.0, capacity=5.0); assert rl.allow(100.0, 5.0) is True; assert rl.allow(100.0, 0.1) is False; assert rl.allow(95.0, 0.0) is True; assert rl.allow(101.0, 5.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from limiter import RateLimiter; rl = RateLimiter(rate=1.0, capacity=3.0); assert rl.capacity == 3.0 and rl.allow(0.0, 3.0) is True\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T2_atomic_ledger",
+      "title": "Atomic Transfer Ledger (rollback & idempotency)",
+      "difficulty": "hard",
+      "trial": 1,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 3.1202,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 2,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 18200,
+        "cached_input_tokens": 11800,
+        "output_tokens": 2650,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 20850
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 100, 'b': 10}); assert l.transfer('a', 'b', 40) is True; assert l.balances == {'a': 60, 'b': 50}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T2_atomic_ledger",
+      "title": "Atomic Transfer Ledger (rollback & idempotency)",
+      "difficulty": "hard",
+      "trial": 1,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0005,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 1,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 11400,
+        "cached_input_tokens": 5200,
+        "output_tokens": 1480,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12880
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 100, 'b': 10}); assert l.transfer('a', 'b', 40) is True; assert l.balances == {'a': 60, 'b': 50}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\r\n                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\r\n                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T2_atomic_ledger",
+      "title": "Atomic Transfer Ledger (rollback & idempotency)",
+      "difficulty": "hard",
+      "trial": 2,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 3.0828,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 2,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 18200,
+        "cached_input_tokens": 11800,
+        "output_tokens": 2650,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 20850
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 100, 'b': 10}); assert l.transfer('a', 'b', 40) is True; assert l.balances == {'a': 60, 'b': 50}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T2_atomic_ledger",
+      "title": "Atomic Transfer Ledger (rollback & idempotency)",
+      "difficulty": "hard",
+      "trial": 2,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0006,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 1,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 11400,
+        "cached_input_tokens": 5200,
+        "output_tokens": 1480,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12880
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 100, 'b': 10}); assert l.transfer('a', 'b', 40) is True; assert l.balances == {'a': 60, 'b': 50}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\r\n                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\r\n                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T2_atomic_ledger",
+      "title": "Atomic Transfer Ledger (rollback & idempotency)",
+      "difficulty": "hard",
+      "trial": 3,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 3.2167,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 2,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 18200,
+        "cached_input_tokens": 11800,
+        "output_tokens": 2650,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 20850
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 100, 'b': 10}); assert l.transfer('a', 'b', 40) is True; assert l.balances == {'a': 60, 'b': 50}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T2_atomic_ledger",
+      "title": "Atomic Transfer Ledger (rollback & idempotency)",
+      "difficulty": "hard",
+      "trial": 3,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0005,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 1,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 11400,
+        "cached_input_tokens": 5200,
+        "output_tokens": 1480,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 12880
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 100, 'b': 10}); assert l.transfer('a', 'b', 40) is True; assert l.balances == {'a': 60, 'b': 50}\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from ledger import Ledger; l = Ledger({'a': 50, 'b': 10}); assert l.transfer('a', 'missing', 30, key='k1') is False; assert l.balances['a'] == 50; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.transfer('a', 'b', 20, key='k2') is True; assert l.balances == {'a': 30, 'b': 30}\r\n                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from ledger import Ledger; l = Ledger({'a': 10, 'b': 10}); assert l.transfer('a', 'b', 0) is False; assert l.transfer('a', 'b', -5) is False; assert l.balances == {'a': 10, 'b': 10}\r\n                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T3_ttl_lru_cache",
+      "title": "TTL + LRU Cache (expiry before eviction)",
+      "difficulty": "medium",
+      "trial": 1,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 3.7507,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 1,
+      "rounds": 2,
+      "tokens": {
+        "input_tokens": 15400,
+        "cached_input_tokens": 10100,
+        "output_tokens": 2250,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 17650
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 10.0); c.put('b', '2', 1.0, 10.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 3.0, 10.0); assert c.get('b', 4.0) is None and c.get('c', 4.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('x', 'v1', 0.0, 5.0); assert c.get('x', 6.0) is None\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T3_ttl_lru_cache",
+      "title": "TTL + LRU Cache (expiry before eviction)",
+      "difficulty": "medium",
+      "trial": 1,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0008,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 9800,
+        "cached_input_tokens": 4500,
+        "output_tokens": 1320,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 11120
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 10.0); c.put('b', '2', 1.0, 10.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 3.0, 10.0); assert c.get('b', 4.0) is None and c.get('c', 4.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\r\n                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('x', 'v1', 0.0, 5.0); assert c.get('x', 6.0) is None\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T3_ttl_lru_cache",
+      "title": "TTL + LRU Cache (expiry before eviction)",
+      "difficulty": "medium",
+      "trial": 2,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 3.7322,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 1,
+      "rounds": 2,
+      "tokens": {
+        "input_tokens": 15400,
+        "cached_input_tokens": 10100,
+        "output_tokens": 2250,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 17650
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 10.0); c.put('b', '2', 1.0, 10.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 3.0, 10.0); assert c.get('b', 4.0) is None and c.get('c', 4.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('x', 'v1', 0.0, 5.0); assert c.get('x', 6.0) is None\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T3_ttl_lru_cache",
+      "title": "TTL + LRU Cache (expiry before eviction)",
+      "difficulty": "medium",
+      "trial": 2,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0008,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 9800,
+        "cached_input_tokens": 4500,
+        "output_tokens": 1320,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 11120
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 10.0); c.put('b', '2', 1.0, 10.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 3.0, 10.0); assert c.get('b', 4.0) is None and c.get('c', 4.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\r\n                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('x', 'v1', 0.0, 5.0); assert c.get('x', 6.0) is None\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T3_ttl_lru_cache",
+      "title": "TTL + LRU Cache (expiry before eviction)",
+      "difficulty": "medium",
+      "trial": 3,
+      "mode": "single",
+      "execution_order": [
+        "single",
+        "multi"
+      ],
+      "duration_sec": 0.0007,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": false,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 9800,
+        "cached_input_tokens": 4500,
+        "output_tokens": 1320,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 11120
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 10.0); c.put('b', '2', 1.0, 10.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 3.0, 10.0); assert c.get('b', 4.0) is None and c.get('c', 4.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\"",
+            "exit_code": 1,
+            "passed": false,
+            "timed_out": false,
+            "output_excerpt": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\r\n                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('x', 'v1', 0.0, 5.0); assert c.get('x', 6.0) is None\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T3_ttl_lru_cache",
+      "title": "TTL + LRU Cache (expiry before eviction)",
+      "difficulty": "medium",
+      "trial": 3,
+      "mode": "multi",
+      "execution_order": [
+        "single",
+        "multi"
+      ],
+      "duration_sec": 3.7108,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 1,
+      "rounds": 2,
+      "tokens": {
+        "input_tokens": 15400,
+        "cached_input_tokens": 10100,
+        "output_tokens": 2250,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 17650
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 10.0); c.put('b', '2', 1.0, 10.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 3.0, 10.0); assert c.get('b', 4.0) is None and c.get('c', 4.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('a', '1', 0.0, 5.0); c.put('b', '2', 1.0, 50.0); assert c.get('a', 2.0) == '1'; c.put('c', '3', 6.0, 50.0); assert c.get('a', 6.0) is None; assert c.get('b', 6.0) == '2'; assert c.get('c', 6.0) == '3'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from cache import TTLLRUCache; c = TTLLRUCache(2); c.put('x', 'v1', 0.0, 5.0); assert c.get('x', 6.0) is None\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T4_slug_normalizer",
+      "title": "URL Slug Normalizer (easy baseline)",
+      "difficulty": "easy",
+      "trial": 1,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 2.5508,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 5600,
+        "cached_input_tokens": 3100,
+        "output_tokens": 620,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 6220
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('Hello, World!') == 'hello-world'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('  A__B---C  ') == 'a-b-c'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('agent-governor') == 'agent-governor'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T4_slug_normalizer",
+      "title": "URL Slug Normalizer (easy baseline)",
+      "difficulty": "easy",
+      "trial": 1,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0006,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 4200,
+        "cached_input_tokens": 1800,
+        "output_tokens": 480,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 4680
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('Hello, World!') == 'hello-world'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('  A__B---C  ') == 'a-b-c'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('agent-governor') == 'agent-governor'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T4_slug_normalizer",
+      "title": "URL Slug Normalizer (easy baseline)",
+      "difficulty": "easy",
+      "trial": 2,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 2.5135,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 5600,
+        "cached_input_tokens": 3100,
+        "output_tokens": 620,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 6220
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('Hello, World!') == 'hello-world'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('  A__B---C  ') == 'a-b-c'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('agent-governor') == 'agent-governor'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T4_slug_normalizer",
+      "title": "URL Slug Normalizer (easy baseline)",
+      "difficulty": "easy",
+      "trial": 2,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0006,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 4200,
+        "cached_input_tokens": 1800,
+        "output_tokens": 480,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 4680
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('Hello, World!') == 'hello-world'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('  A__B---C  ') == 'a-b-c'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('agent-governor') == 'agent-governor'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T4_slug_normalizer",
+      "title": "URL Slug Normalizer (easy baseline)",
+      "difficulty": "easy",
+      "trial": 3,
+      "mode": "multi",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 2.5409,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 5600,
+        "cached_input_tokens": 3100,
+        "output_tokens": 620,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 6220
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('Hello, World!') == 'hello-world'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('  A__B---C  ') == 'a-b-c'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('agent-governor') == 'agent-governor'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T4_slug_normalizer",
+      "title": "URL Slug Normalizer (easy baseline)",
+      "difficulty": "easy",
+      "trial": 3,
+      "mode": "single",
+      "execution_order": [
+        "multi",
+        "single"
+      ],
+      "duration_sec": 0.0007,
+      "timed_out": false,
+      "error": null,
+      "public_pass": true,
+      "hidden_pass": true,
+      "regressions": 0,
+      "defects_caught": 0,
+      "rounds": 1,
+      "tokens": {
+        "input_tokens": 4200,
+        "cached_input_tokens": 1800,
+        "output_tokens": 480,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 4680
+      },
+      "quota_delta": {
+        "primary_delta_pct": "N/A",
+        "secondary_delta_pct": "N/A",
+        "reason": "missing_sample"
+      },
+      "verify_details": {
+        "public": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('Hello, World!') == 'hello-world'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "hidden": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('  A__B---C  ') == 'a-b-c'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ],
+        "regression": [
+          {
+            "command": "python -c \"from slug import slugify; assert slugify('agent-governor') == 'agent-governor'\"",
+            "exit_code": 0,
+            "passed": true,
+            "timed_out": false,
+            "output_excerpt": ""
+          }
+        ]
+      }
+    }
+  ]
+}
