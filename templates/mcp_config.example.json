@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "codex-swarm": {
+      "command": "<PATH_TO_CODEX_MCP_SWARM_BIN>",
+      "args": [
+        "-c",
+        "model=gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=high",
+        "-c",
+        "approval_policy=never",
+        "-c",
+        "sandbox_mode=workspace-write",
+        "--skip-git-repo-check"
+      ],
+      "env": {
+        "CODEX_HOME": "<OPTIONAL_CODEX_HOME>",
+        "CODEX_SWARM_TASK_DIR": "<OPTIONAL_SWARM_TASKS_DIR>",
+        "CODEX_SWARM_WORKTREE_DIR": "<OPTIONAL_SWARM_WORKTREES_DIR>",
+        "CODEX_SWARM_LOG": "<OPTIONAL_SWARM_LOG_FILE>"
+      }
+    },
+    "gemini-web": {
+      "command": "node",
+      "args": [
+        "<OPTIONAL_PATH_TO_GEMINI_WEB_MCP_ENTRY>"
+      ]
+    }
+  }
+}

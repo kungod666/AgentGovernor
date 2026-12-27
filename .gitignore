@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.agents/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+gov-*-test-*/
+governor-test-*/
+*.tmp
+.governor-*
+eval_report.json
+eval_report.md
